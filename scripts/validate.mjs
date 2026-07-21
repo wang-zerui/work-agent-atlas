@@ -12,10 +12,17 @@ for (const file of required) {
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/papers.js'), 'utf8'), context);
 const papers = context.window.ATLAS_DATA?.papers || [];
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (papers.length < 90) throw new Error(`Expected at least 90 papers, got ${papers.length}`);
 if (new Set(papers.map((p) => p.url)).size !== papers.length) throw new Error('Duplicate paper URLs found');
 for (const paper of papers) {
   if (!/^https:\/\//.test(paper.url)) throw new Error(`Invalid URL for ${paper.title}`);
   if (![2025, 2026].includes(paper.year)) throw new Error(`Out-of-scope year for ${paper.title}`);
 }
-console.log(`Validated ${papers.length} unique papers and ${required.length} site assets.`);
+if (!html.includes('id="work-aipc"')) throw new Error('Missing Work AI PC column');
+const paperIds = new Set(papers.map((paper) => paper.id));
+const featuredIds = [...html.matchAll(/data-paper-id="([^"]+)"/g)].map((match) => match[1]);
+for (const id of featuredIds) {
+  if (!paperIds.has(id)) throw new Error(`Unknown featured paper ID ${id}`);
+}
+console.log(`Validated ${papers.length} unique papers, ${featuredIds.length} Work AI PC links, and ${required.length} site assets.`);

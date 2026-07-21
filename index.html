@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Work Agent Atlas — ICML / ICLR 2025–2026 research map for computer use, workflows, coding, collaboration, and safety.">
+  <meta name="description" content="Work Agent Atlas — ICML / ICLR 2025–2026 research map for Work AI PC, computer use, workflows, collaboration, and safety.">
   <meta name="theme-color" content="#f4efe5">
   <title>Work Agent Atlas</title>
   <script>try{const t=localStorage.getItem('waa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -27,9 +27,10 @@
       <nav class="side-nav" aria-label="Atlas navigation">
         <a href="#overview" class="nav-item active"><span>00</span>Overview</a>
         <a href="#landscape" class="nav-item"><span>01</span>Capability map</a>
-        <a href="#papers" class="nav-item"><span>02</span>Paper atlas</a>
-        <a href="#comparison" class="nav-item"><span>03</span>Collaboration</a>
-        <a href="#roadmap" class="nav-item"><span>04</span>Roadmap</a>
+        <a href="#work-aipc" class="nav-item"><span>02</span>Work AI PC</a>
+        <a href="#papers" class="nav-item"><span>03</span>Paper atlas</a>
+        <a href="#comparison" class="nav-item"><span>04</span>Collaboration</a>
+        <a href="#roadmap" class="nav-item"><span>05</span>Roadmap</a>
         <div class="nav-rule"></div>
         <p class="nav-label">FILTER BY FAMILY</p>
         <div id="familyNav"></div>
@@ -53,7 +54,7 @@
         <p class="hero-copy">一份围绕真实工作交付构建的研究地图：agent 如何理解目标、调用 GUI / API / Shell、协作、恢复、验证并交付可检查的专业产物。</p>
         <div class="hero-actions">
           <a class="primary-button" href="#papers">Explore the atlas <span>↓</span></a>
-          <a class="secondary-button" href="#comparison">See multi-model work</a>
+          <a class="secondary-button" href="#work-aipc">Explore Work AI PC</a>
         </div>
         <div class="metrics">
           <div><strong id="paperCount">96</strong><span>verified papers</span></div>
@@ -89,10 +90,62 @@
         <div class="capability-grid" id="capabilityGrid"></div>
       </section>
 
+      <section class="section aipc-section" id="work-aipc">
+        <div class="page-width">
+          <div class="section-heading">
+            <div><p class="section-index">02 / SPECIAL COLUMN</p><h2>Work AI PC</h2></div>
+            <p>从“能点电脑”到“能在个人设备上可靠交付工作”。</p>
+          </div>
+
+          <div class="aipc-lead">
+            <p class="aipc-kicker">LOCAL CONTEXT · DESKTOP ACTION · PROFESSIONAL ARTIFACT</p>
+            <h3>The AI PC is not a smaller cloud agent.</h3>
+            <p>Work AI PC 把桌面 GUI、本地文件、Office 产物、Shell/API、长期状态和设备权限放进同一个执行循环。当前研究尚未形成以 “Work AI PC” 命名的独立方向，但下面这些论文已经覆盖了它最关键的软件能力。</p>
+          </div>
+
+          <div class="aipc-stack" aria-label="Work AI PC research stack">
+            <article><span>01 / PERCEIVE</span><h4>Understand the desktop</h4><p>屏幕、窗口、控件、文件和应用状态。</p><small>OS-ATLAS · UI-Vision · Aguvis</small></article>
+            <article><span>02 / ACT</span><h4>Use the right interface</h4><p>在 GUI、键鼠、Shell、文件 API 与代码动作间切换。</p><small>Programming with Pixels · CoAct-1 · Cradle</small></article>
+            <article><span>03 / DELIVER</span><h4>Produce real artifacts</h4><p>以 PPT、表格、报告和跨应用结果作为验收单位。</p><small>PPT-Eval · Collaborative Gym · InsightBench</small></article>
+            <article><span>04 / GOVERN</span><h4>Stay safe and resumable</h4><p>处理长期状态、身份、授权、偏离检测和审计。</p><small>AWM · Authenticated Delegation · ShieldAgent</small></article>
+          </div>
+
+          <div class="aipc-editorial">
+            <div class="aipc-core">
+              <div class="aipc-subhead"><p class="section-index">CORE READING / 08</p><h3>Closest to Cowork on a PC</h3></div>
+              <div class="aipc-paper-list">
+                <button data-paper-id="W031"><b>Windows Agent Arena</b><span>真实 Windows 跨应用任务</span><i>ICML 2025 ↗</i></button>
+                <button data-paper-id="W027"><b>Agent S</b><span>通用桌面 Agent 框架</span><i>ICLR 2025 ↗</i></button>
+                <button data-paper-id="W018"><b>Programming with Pixels</b><span>GUI 与系统接口的选择</span><i>ICLR 2026 ↗</i></button>
+                <button data-paper-id="W021"><b>CoAct-1</b><span>视觉操作与代码动作协同</span><i>ICLR 2026 ↗</i></button>
+                <button data-paper-id="W009"><b>PPT-Eval</b><span>PowerPoint 任务与最终产物</span><i>ICML 2026 ↗</i></button>
+                <button data-paper-id="W001"><b>Collaborative Gym</b><span>写作、表格与人机协作</span><i>ICLR 2026 ↗</i></button>
+                <button data-paper-id="W044"><b>Agent Workflow Memory</b><span>把轨迹沉淀为可复用工作流</span><i>ICML 2025 ↗</i></button>
+                <button data-paper-id="W088"><b>Authenticated Delegation</b><span>身份、Scope、凭证与审计链</span><i>ICML 2025 ↗</i></button>
+              </div>
+            </div>
+
+            <aside class="aipc-gap">
+              <p class="section-index">MISSING LAYER</p>
+              <h3>What the field still misses</h3>
+              <p>现有论文主要研究 Agent 软件和交互，还缺少把以下问题放进统一评测的系统工作：</p>
+              <ul>
+                <li>端侧 NPU / GPU 的模型路由与能耗</li>
+                <li>本地隐私上下文与云端模型协同</li>
+                <li>离线可用、断点恢复和跨设备状态</li>
+                <li>Office 成品质量与人工审阅成本</li>
+                <li>企业策略下的渐进式授权和回滚</li>
+              </ul>
+              <button class="inline-link" id="showAipcPapers">Show all desktop & work papers →</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <section class="section paper-section" id="papers">
         <div class="page-width">
           <div class="section-heading">
-            <div><p class="section-index">02 / PAPER ATLAS</p><h2>Browse the evidence</h2></div>
+            <div><p class="section-index">03 / PAPER ATLAS</p><h2>Browse the evidence</h2></div>
             <p id="resultSummary">Showing all papers</p>
           </div>
           <div class="toolbar">
@@ -115,7 +168,7 @@
 
       <section class="section page-width" id="comparison">
         <div class="section-heading">
-          <div><p class="section-index">03 / COLLABORATION</p><h2>Not all “multi-agent” is multi-model</h2></div>
+          <div><p class="section-index">04 / COLLABORATION</p><h2>Not all “multi-agent” is multi-model</h2></div>
           <p>把经常混用的三种协作范式拆开。</p>
         </div>
         <div class="compare-grid">
@@ -143,7 +196,7 @@
       <section class="section roadmap-section" id="roadmap">
         <div class="page-width">
           <div class="section-heading light">
-            <div><p class="section-index">04 / ROADMAP</p><h2>A practical reading path</h2></div>
+            <div><p class="section-index">05 / ROADMAP</p><h2>A practical reading path</h2></div>
             <p>从定义工作，到构建和上线。</p>
           </div>
           <div class="roadmap">

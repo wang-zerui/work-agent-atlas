@@ -2,7 +2,12 @@
   const data = window.ATLAS_DATA;
   if (!data?.papers) throw new Error('Atlas data is missing. Run npm run data.');
 
-  const state = { query: '', category: 'all', year: 'all', venue: 'all', collaboration: 'all' };
+  const state = { query: '', category: 'all', year: 'all', venue: 'all', collaboration: 'all', selection: null };
+  const aipcPaperIds = new Set([
+    'W001', 'W002', 'W003', 'W004', 'W009', 'W010',
+    'W018', 'W020', 'W021', 'W023', 'W027', 'W028', 'W029', 'W030', 'W031', 'W032', 'W033', 'W034',
+    'W041', 'W044', 'W048', 'W053', 'W074', 'W076', 'W077', 'W080', 'W082', 'W085', 'W088',
+  ]);
   const familyDescriptions = {
     A: '真实办公、研究、数据、IT 与动态任务评估。',
     B: '跨桌面、Web、GUI、文件、代码和结构化工具执行。',
@@ -48,6 +53,7 @@
     return data.papers.filter((paper) => {
       const haystack = `${paper.title} ${paper.summary} ${paper.venue} ${paper.family} ${paper.collaboration}`.toLowerCase();
       return (!q || haystack.includes(q))
+        && (!state.selection || state.selection.has(paper.id))
         && (state.category === 'all' || paper.category === state.category)
         && (state.year === 'all' || String(paper.year) === state.year)
         && (state.venue === 'all' || paper.venue.includes(state.venue))
@@ -85,6 +91,7 @@
   function setFamily(category) {
     state.category = category;
     state.collaboration = 'all';
+    state.selection = null;
     renderPapers();
     $('#papers').scrollIntoView({ behavior: 'smooth' });
     $('#sidebar').classList.remove('open');
@@ -111,7 +118,7 @@
   }
 
   function clearFilters() {
-    Object.assign(state, { query: '', category: 'all', year: 'all', venue: 'all', collaboration: 'all' });
+    Object.assign(state, { query: '', category: 'all', year: 'all', venue: 'all', collaboration: 'all', selection: null });
     $('#searchInput').value = '';
     $('#venueFilter').value = 'all';
     $$('.chip').forEach((c) => c.classList.toggle('active', c.dataset.year === 'all'));
@@ -127,7 +134,7 @@
   renderFamilies();
   renderPapers();
 
-  $('#searchInput').addEventListener('input', (event) => { state.query = event.target.value.trim(); renderPapers(); });
+  $('#searchInput').addEventListener('input', (event) => { state.query = event.target.value.trim(); state.selection = null; renderPapers(); });
   $('#venueFilter').addEventListener('change', (event) => { state.venue = event.target.value; renderPapers(); });
   $('#clearFilters').addEventListener('click', clearFilters);
   $('#familyNav').addEventListener('click', (event) => { const b = event.target.closest('[data-family]'); if (b) setFamily(b.dataset.family); });
@@ -139,8 +146,17 @@
     renderPapers();
   });
   $$('[data-collab]').forEach((button) => button.addEventListener('click', () => {
-    state.category = 'all'; state.collaboration = button.dataset.collab; renderPapers(); $('#papers').scrollIntoView({ behavior: 'smooth' });
+    state.category = 'all'; state.collaboration = button.dataset.collab; state.selection = null; renderPapers(); $('#papers').scrollIntoView({ behavior: 'smooth' });
   }));
+  $$('[data-paper-id]').forEach((button) => button.addEventListener('click', () => openDrawer(button.dataset.paperId)));
+  $('#showAipcPapers').addEventListener('click', () => {
+    Object.assign(state, { query: '', category: 'all', year: 'all', venue: 'all', collaboration: 'all', selection: aipcPaperIds });
+    $('#searchInput').value = '';
+    $('#venueFilter').value = 'all';
+    $$('.chip').forEach((chip) => chip.classList.toggle('active', chip.dataset.year === 'all'));
+    renderPapers();
+    $('#papers').scrollIntoView({ behavior: 'smooth' });
+  });
   $('#drawerClose').addEventListener('click', closeDrawer);
   $('#drawerBackdrop').addEventListener('click', closeDrawer);
   $('#themeButton').addEventListener('click', toggleTheme);

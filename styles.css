@@ -94,6 +94,36 @@ main { min-width: 0; flex: 1; }
 .capability-card p { color: var(--muted); font-size: 12px; margin: 0; }
 .capability-card.featured { background: var(--signal); color: #fff; border-color: var(--signal); }
 .capability-card.featured p, .capability-card.featured .cap-top { color: #ffe7df; }
+.aipc-section { width: 100%; background: var(--ink); color: var(--paper); }
+.aipc-section .page-width { width: min(1180px, calc(100% - 80px)); }
+.aipc-section .section-index, .aipc-section .section-heading p:last-child { color: #aaa69b; }
+.aipc-lead { display: grid; grid-template-columns: .7fr 1.3fr; gap: 34px 70px; padding: 35px 0 62px; border-top: 1px solid #46453f; }
+.aipc-kicker { color: var(--signal); font: 10px/1.5 var(--mono); letter-spacing: .1em; }
+.aipc-lead h3 { grid-column: 1 / -1; max-width: 920px; margin: 0; font-size: clamp(48px, 7vw, 92px); line-height: .88; letter-spacing: -.065em; }
+.aipc-lead > p:last-child { grid-column: 2; margin: 0; max-width: 620px; color: #aaa69b; font-size: 16px; }
+.aipc-stack { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #46453f; border-bottom: 1px solid #46453f; }
+.aipc-stack article { min-height: 260px; padding: 22px; border-right: 1px solid #46453f; display: flex; flex-direction: column; }
+.aipc-stack article:first-child { padding-left: 0; }
+.aipc-stack article:last-child { border-right: 0; }
+.aipc-stack span, .aipc-stack small { color: var(--signal); font: 9px var(--mono); }
+.aipc-stack h4 { margin: auto 0 10px; font-size: 22px; line-height: 1; letter-spacing: -.035em; }
+.aipc-stack p { margin: 0 0 20px; color: #aaa69b; font-size: 12px; }
+.aipc-stack small { color: #d1cdc2; line-height: 1.6; }
+.aipc-editorial { display: grid; grid-template-columns: 1.65fr .75fr; gap: 70px; padding-top: 72px; }
+.aipc-subhead { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.aipc-subhead h3, .aipc-gap h3 { margin: 0; font-size: 28px; letter-spacing: -.04em; }
+.aipc-paper-list { border-top: 1px solid #46453f; }
+.aipc-paper-list button { width: 100%; display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 18px; align-items: center; padding: 17px 4px; border: 0; border-bottom: 1px solid #46453f; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.aipc-paper-list button:hover { color: var(--signal); }
+.aipc-paper-list b { font-size: 14px; }
+.aipc-paper-list span { color: #aaa69b; font-size: 11px; }
+.aipc-paper-list i { color: #aaa69b; font: 9px var(--mono); font-style: normal; white-space: nowrap; }
+.aipc-gap { border: 1px solid #46453f; padding: 25px; align-self: start; }
+.aipc-gap h3 { margin: 32px 0 18px; }
+.aipc-gap > p:not(.section-index), .aipc-gap li { color: #aaa69b; font-size: 12px; }
+.aipc-gap ul { padding-left: 18px; margin: 22px 0 42px; }
+.aipc-gap li { margin-bottom: 9px; }
+.aipc-gap .inline-link { color: var(--signal); }
 .paper-section { background: var(--card); }
 .toolbar { display: flex; align-items: center; gap: 10px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .filter-group { display: flex; gap: 7px; }
@@ -157,6 +187,10 @@ footer div:last-child { display: flex; flex-direction: column; text-align: right
 
 @media (max-width: 1050px) {
   .paper-grid, .capability-grid { grid-template-columns: repeat(2, 1fr); }
+  .aipc-stack { grid-template-columns: repeat(2, 1fr); }
+  .aipc-stack article:nth-child(2) { border-right: 0; }
+  .aipc-stack article:nth-child(-n+2) { border-bottom: 1px solid #46453f; }
+  .aipc-editorial { grid-template-columns: 1fr; }
   .roadmap { grid-template-columns: repeat(2, 1fr); }
   .roadmap article:nth-child(2) { border-right: 0; }
   .compare-grid { grid-template-columns: 1fr; }
@@ -169,12 +203,17 @@ footer div:last-child { display: flex; flex-direction: column; text-align: right
   .desktop-only { display: none; }
   .mobile-bar { height: 54px; display: flex; position: sticky; top: 0; z-index: 30; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--paper); font: 11px var(--mono); }
   .page-width { width: min(100% - 34px, 680px); }
+  .aipc-section .page-width { width: min(100% - 34px, 680px); }
   .hero { min-height: 620px; padding-top: 48px; }
   .hero h1 { font-size: clamp(51px, 16vw, 88px); }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .metrics div:nth-child(2) { border-right: 0; }
   .metrics div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .manifesto-grid { grid-template-columns: 1fr; gap: 30px; }
+  .aipc-lead { grid-template-columns: 1fr; }
+  .aipc-lead h3, .aipc-lead > p:last-child { grid-column: 1; }
+  .aipc-paper-list button { grid-template-columns: 1fr auto; }
+  .aipc-paper-list span { grid-column: 1 / -1; grid-row: 2; }
   .chain { grid-template-columns: 1fr; gap: 13px; }
   .chain i { transform: rotate(90deg); width: 20px; }
   .section-heading { align-items: start; flex-direction: column; }
@@ -182,7 +221,8 @@ footer div:last-child { display: flex; flex-direction: column; text-align: right
 }
 
 @media (max-width: 580px) {
-  .capability-grid, .paper-grid, .roadmap { grid-template-columns: 1fr; }
+  .capability-grid, .paper-grid, .roadmap, .aipc-stack { grid-template-columns: 1fr; }
+  .aipc-stack article { min-height: 210px; padding: 22px 0; border-right: 0; border-bottom: 1px solid #46453f; }
   .roadmap article { border-right: 0; border-bottom: 1px solid #46453f; padding: 24px 0; }
   .roadmap article + article { padding-left: 0; }
   .roadmap h3 { margin-top: 32px; }
