@@ -20,7 +20,7 @@ Open <http://localhost:4173>.
 
 ## Data refresh
 
-The generated dataset is sourced from the sibling research artifact:
+The committed dataset is deployable by itself. To refresh it from the sibling research artifact, run:
 
 ```bash
 npm run data -- ../work-agent-research/icml-iclr-reading-list.md
