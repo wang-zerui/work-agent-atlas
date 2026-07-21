@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Work Agent Atlas — ICML / ICLR 2025–2026 research map for computer use, workflows, coding, collaboration, and safety.">
+  <meta name="theme-color" content="#f4efe5">
+  <title>Work Agent Atlas</title>
+  <script>try{const t=localStorage.getItem('waa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <div class="brand-row">
+          <a class="brand" href="#top">WORK<br>AGENT<br>ATLAS</a>
+          <button class="icon-button desktop-only" id="collapseButton" aria-label="折叠侧栏">‹</button>
+        </div>
+        <p class="edition">ICML · ICLR / 2025—2026</p>
+        <label class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索论文、能力或会议…" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+      <nav class="side-nav" aria-label="Atlas navigation">
+        <a href="#overview" class="nav-item active"><span>00</span>Overview</a>
+        <a href="#landscape" class="nav-item"><span>01</span>Capability map</a>
+        <a href="#papers" class="nav-item"><span>02</span>Paper atlas</a>
+        <a href="#comparison" class="nav-item"><span>03</span>Collaboration</a>
+        <a href="#roadmap" class="nav-item"><span>04</span>Roadmap</a>
+        <div class="nav-rule"></div>
+        <p class="nav-label">FILTER BY FAMILY</p>
+        <div id="familyNav"></div>
+      </nav>
+      <div class="side-foot">
+        <button id="themeButton" class="text-button">◐ Theme</button>
+        <a href="https://github.com/wang-zerui/work-agent-atlas" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </aside>
+
+    <main id="top">
+      <div class="mobile-bar">
+        <button id="menuButton" class="icon-button" aria-label="打开导航">☰</button>
+        <strong>WORK AGENT ATLAS</strong>
+        <button id="mobileThemeButton" class="icon-button" aria-label="切换主题">◐</button>
+      </div>
+
+      <section class="hero page-width" id="overview">
+        <div class="eyebrow"><span class="live-dot"></span> RESEARCH MAP / UPDATED <span id="updatedDate">2026-07-21</span></div>
+        <h1>From assistants<br>to <em>working systems.</em></h1>
+        <p class="hero-copy">一份围绕真实工作交付构建的研究地图：agent 如何理解目标、调用 GUI / API / Shell、协作、恢复、验证并交付可检查的专业产物。</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#papers">Explore the atlas <span>↓</span></a>
+          <a class="secondary-button" href="#comparison">See multi-model work</a>
+        </div>
+        <div class="metrics">
+          <div><strong id="paperCount">96</strong><span>verified papers</span></div>
+          <div><strong id="familyCount">6</strong><span>capability families</span></div>
+          <div><strong>2</strong><span>conference series</span></div>
+          <div><strong>2025—26</strong><span>publication window</span></div>
+        </div>
+      </section>
+
+      <section class="manifesto page-width">
+        <p class="section-index">00 / THESIS</p>
+        <div class="manifesto-grid">
+          <h2>Work is not a<br>single-agent benchmark.</h2>
+          <div>
+            <p>真正的 Work Agent 不是更长的聊天。它必须在不完整意图、变化中的环境、多个执行界面和组织权限之间保持工作状态。</p>
+            <p>因此，这份 Atlas 不按“模型大小”排序，而按一条可部署能力链组织证据。</p>
+          </div>
+        </div>
+        <div class="chain" aria-label="Work agent capability chain">
+          <div><span>01</span><b>Intent</b><small>目标与边界</small></div><i>→</i>
+          <div><span>02</span><b>Execute</b><small>GUI · API · Shell</small></div><i>→</i>
+          <div><span>03</span><b>Coordinate</b><small>Workflow · Models</small></div><i>→</i>
+          <div><span>04</span><b>Recover</b><small>Memory · Resume</small></div><i>→</i>
+          <div><span>05</span><b>Verify</b><small>Policy · Artifact</small></div>
+        </div>
+      </section>
+
+      <section class="section page-width" id="landscape">
+        <div class="section-heading">
+          <div><p class="section-index">01 / CAPABILITY MAP</p><h2>Six surfaces of working intelligence</h2></div>
+          <p>点击一个能力面，立即过滤论文地图。</p>
+        </div>
+        <div class="capability-grid" id="capabilityGrid"></div>
+      </section>
+
+      <section class="section paper-section" id="papers">
+        <div class="page-width">
+          <div class="section-heading">
+            <div><p class="section-index">02 / PAPER ATLAS</p><h2>Browse the evidence</h2></div>
+            <p id="resultSummary">Showing all papers</p>
+          </div>
+          <div class="toolbar">
+            <div class="filter-group" id="yearFilters">
+              <button class="chip active" data-year="all">All years</button>
+              <button class="chip" data-year="2025">2025</button>
+              <button class="chip" data-year="2026">2026</button>
+            </div>
+            <select id="venueFilter" aria-label="筛选会议">
+              <option value="all">All venues</option>
+              <option value="ICML">ICML</option>
+              <option value="ICLR">ICLR</option>
+            </select>
+            <button class="text-button" id="clearFilters">Clear filters ×</button>
+          </div>
+        </div>
+        <div class="paper-groups page-width" id="paperGroups"></div>
+        <div class="empty-state hidden" id="emptyState"><b>No papers found.</b><span>试试更短的关键词或清除筛选。</span></div>
+      </section>
+
+      <section class="section page-width" id="comparison">
+        <div class="section-heading">
+          <div><p class="section-index">03 / COLLABORATION</p><h2>Not all “multi-agent” is multi-model</h2></div>
+          <p>把经常混用的三种协作范式拆开。</p>
+        </div>
+        <div class="compare-grid">
+          <article class="compare-card accent">
+            <span class="compare-num">A</span><h3>Heterogeneous models</h3>
+            <p>多个不同基础模型按专长承担 proposer、aggregator、coder、critic 或 domain expert。</p>
+            <ul><li>Mixture-of-Agents</li><li>Graph-of-Agents</li><li>Internet of Agents</li><li>DEI</li></ul>
+            <button class="inline-link" data-collab="multi-model">Show strict multi-model papers →</button>
+          </article>
+          <article class="compare-card">
+            <span class="compare-num">B</span><h3>Role-based agents</h3>
+            <p>同一模型或未指定模型被实例化为多个角色，重点是拓扑、分工、搜索与验证。</p>
+            <ul><li>AutoML-Agent</li><li>EvoMAC</li><li>SWE-Search</li><li>Fleet of Agents</li></ul>
+            <button class="inline-link" data-collab="multi-agent">Show multi-agent papers →</button>
+          </article>
+          <article class="compare-card">
+            <span class="compare-num">C</span><h3>Human–agent teams</h3>
+            <p>人的澄清、反馈、审批与接管属于执行系统，而不是 benchmark 外部噪声。</p>
+            <ul><li>Collaborative Gym</li><li>Interactive Deep Research</li><li>τ-bench</li><li>Proactive Agent</li></ul>
+            <button class="inline-link" data-collab="human-agent">Show human-agent papers →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section roadmap-section" id="roadmap">
+        <div class="page-width">
+          <div class="section-heading light">
+            <div><p class="section-index">04 / ROADMAP</p><h2>A practical reading path</h2></div>
+            <p>从定义工作，到构建和上线。</p>
+          </div>
+          <div class="roadmap">
+            <article><span>PHASE 01</span><h3>Define real work</h3><p>Collaborative Gym · Toolathlon · GAIA2 · Computer Agent Arena</p><small>成功标准从静态终局扩展到动态环境、协作过程和真实产物。</small></article>
+            <article><span>PHASE 02</span><h3>Build execution</h3><p>Programming with Pixels · WALT · ComputerRL · ScaleCUA</p><small>决定 GUI、API、Shell 与专用工具如何组合。</small></article>
+            <article><span>PHASE 03</span><h3>Scale coordination</h3><p>AWM · MoA · Graph-of-Agents · Internet of Agents</p><small>建立可复用 workflow，并按任务选择 agent 与模型。</small></article>
+            <article><span>PHASE 04</span><h3>Earn deployment</h3><p>τ-bench · Authenticated Delegation · ShieldAgent · HAL</p><small>把授权、恢复、审计、成本和重复可靠性变成上线指标。</small></article>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-width">
+        <div><b>WORK AGENT ATLAS</b><p>Definition-first. Official venue links. Product-oriented synthesis.</p></div>
+        <div><a href="https://github.com/wang-zerui/work-agent-atlas">Repository ↗</a><span>Last audited 2026-07-21</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="paper-drawer" id="paperDrawer" aria-hidden="true" aria-label="Paper details">
+    <button class="drawer-close" id="drawerClose" aria-label="关闭">×</button>
+    <p class="drawer-id" id="drawerId"></p>
+    <h2 id="drawerTitle"></h2>
+    <div class="drawer-badges" id="drawerBadges"></div>
+    <div class="drawer-field"><span>WHY IT MATTERS</span><p id="drawerSummary"></p></div>
+    <div class="drawer-field"><span>PRODUCT LENS</span><p id="drawerLens"></p></div>
+    <a class="primary-button" id="drawerLink" target="_blank" rel="noreferrer">Open official paper <span>↗</span></a>
+  </aside>
+
+  <script src="data/papers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

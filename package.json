@@ -1,0 +1,11 @@
+{
+  "name": "work-agent-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A product-oriented research atlas for ICML and ICLR work-agent papers.",
+  "scripts": {
+    "data": "node scripts/generate-data.mjs",
+    "build": "npm run data && node scripts/validate.mjs",
+    "serve": "python3 -m http.server 4173"
+  }
+}
