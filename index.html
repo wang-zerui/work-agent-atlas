@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Work Agent Atlas — ICML / ICLR 2025–2026 research map for Work AI PC, computer use, workflows, collaboration, and safety.">
+  <meta name="description" content="Work Agent Atlas — 2025–2026 research map for Work AI PC, proactive, event-driven, persistent, lifelong, and always-on agents.">
   <meta name="theme-color" content="#f4efe5">
   <title>Work Agent Atlas</title>
   <script>try{const t=localStorage.getItem('waa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -28,9 +28,10 @@
         <a href="#overview" class="nav-item active"><span>00</span>Overview</a>
         <a href="#landscape" class="nav-item"><span>01</span>Capability map</a>
         <a href="#work-aipc" class="nav-item"><span>02</span>Work AI PC</a>
-        <a href="#papers" class="nav-item"><span>03</span>Paper atlas</a>
-        <a href="#comparison" class="nav-item"><span>04</span>Collaboration</a>
-        <a href="#roadmap" class="nav-item"><span>05</span>Roadmap</a>
+        <a href="#always-on" class="nav-item"><span>03</span>Always-on</a>
+        <a href="#papers" class="nav-item"><span>04</span>Paper atlas</a>
+        <a href="#comparison" class="nav-item"><span>05</span>Collaboration</a>
+        <a href="#roadmap" class="nav-item"><span>06</span>Roadmap</a>
         <div class="nav-rule"></div>
         <p class="nav-label">FILTER BY FAMILY</p>
         <div id="familyNav"></div>
@@ -55,6 +56,7 @@
         <div class="hero-actions">
           <a class="primary-button" href="#papers">Explore the atlas <span>↓</span></a>
           <a class="secondary-button" href="#work-aipc">Explore Work AI PC</a>
+          <a class="secondary-button" href="#always-on">Explore Always-on</a>
         </div>
         <div class="metrics">
           <div><strong id="paperCount">96</strong><span>verified papers</span></div>
@@ -142,10 +144,64 @@
         </div>
       </section>
 
+      <section class="section always-section" id="always-on">
+        <div class="page-width">
+          <div class="section-heading">
+            <div><p class="section-index">03 / RESEARCH COLUMN</p><h2>Always-on &amp;<br>Proactive Agents</h2></div>
+            <p>七个相邻概念，一条持续工作的系统链路。仅收录 2025–2026。</p>
+          </div>
+
+          <div class="always-thesis">
+            <div>
+              <p class="always-kicker">SENSE → DECIDE → REMEMBER → EXECUTE → LEARN &amp; GOVERN</p>
+              <h3>“全天工作”不是让一个任务永远跑着。</h3>
+            </div>
+            <p>真正的 Always-on Agent 平时可以休眠：它保存目标与状态，监听有意义的事件，用风险门控判断是否介入，恢复任务并留下可审计的结果。Long-running、Persistent、Proactive、Event-driven、Ambient 与 Lifelong 是它的组成能力，不是互斥产品类别。</p>
+          </div>
+
+          <div class="term-matrix" id="termMatrix" aria-label="Always-on agent topic taxonomy"></div>
+
+          <div class="always-evidence">
+            <div>
+              <p class="section-index">EVIDENCE MAP / <span id="alwaysPaperCount">37</span> PAPERS</p>
+              <h3>From a label to an architecture</h3>
+            </div>
+            <div class="always-findings">
+              <article><b>01</b><h4>Proactive means selective.</h4><p>研究焦点已从“能否主动”转向误报、漏报、时机、取消和用户接受成本。</p></article>
+              <article><b>02</b><h4>Always-on can sleep.</h4><p>轻量模型负责监听和唤醒，大模型只在门控通过后承担推理与高权限动作。</p></article>
+              <article><b>03</b><h4>Memory is state, not chat history.</h4><p>长期工作需要事实更新、因果、任务状态、操作日志和可复用工作流。</p></article>
+              <article><b>04</b><h4>Events have lifecycles.</h4><p>异步 Agent 必须处理重复、乱序、撤销、过期、等待和恢复。</p></article>
+              <article><b>05</b><h4>Stopping is a feature.</h4><p>检查点、预算、无进展检测、人工接管和回滚决定持续系统是否可部署。</p></article>
+            </div>
+          </div>
+
+          <div class="always-browser">
+            <div class="always-browser-head">
+              <div>
+                <p class="section-index">CURATED LITERATURE / PEER REVIEW STATUS VISIBLE</p>
+                <h3>Browse the topic map</h3>
+              </div>
+              <p id="alwaysResultSummary"></p>
+            </div>
+            <div class="topic-filters" id="topicFilters"></div>
+            <div class="status-legend">
+              <span><i class="status-dot conference"></i>Main / archival conference</span>
+              <span><i class="status-dot workshop"></i>Workshop</span>
+              <span><i class="status-dot preprint"></i>Preprint / technical report</span>
+            </div>
+            <div class="always-paper-grid" id="alwaysPaperGrid"></div>
+            <div class="always-actions">
+              <button class="secondary-button" id="toggleAlwaysPapers">Show all papers</button>
+              <a class="inline-link" href="research/always-on-agents-review.md">Read the full methodology &amp; synthesis →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section paper-section" id="papers">
         <div class="page-width">
           <div class="section-heading">
-            <div><p class="section-index">03 / PAPER ATLAS</p><h2>Browse the evidence</h2></div>
+            <div><p class="section-index">04 / PAPER ATLAS</p><h2>Browse the evidence</h2></div>
             <p id="resultSummary">Showing all papers</p>
           </div>
           <div class="toolbar">
@@ -168,7 +224,7 @@
 
       <section class="section page-width" id="comparison">
         <div class="section-heading">
-          <div><p class="section-index">04 / COLLABORATION</p><h2>Not all “multi-agent” is multi-model</h2></div>
+          <div><p class="section-index">05 / COLLABORATION</p><h2>Not all “multi-agent” is multi-model</h2></div>
           <p>把经常混用的三种协作范式拆开。</p>
         </div>
         <div class="compare-grid">
@@ -196,7 +252,7 @@
       <section class="section roadmap-section" id="roadmap">
         <div class="page-width">
           <div class="section-heading light">
-            <div><p class="section-index">05 / ROADMAP</p><h2>A practical reading path</h2></div>
+            <div><p class="section-index">06 / ROADMAP</p><h2>A practical reading path</h2></div>
             <p>从定义工作，到构建和上线。</p>
           </div>
           <div class="roadmap">
@@ -210,7 +266,7 @@
 
       <footer class="page-width">
         <div><b>WORK AGENT ATLAS</b><p>Definition-first. Official venue links. Product-oriented synthesis.</p></div>
-        <div><a href="https://github.com/wang-zerui/work-agent-atlas">Repository ↗</a><span>Last audited 2026-07-21</span></div>
+        <div><a href="https://github.com/wang-zerui/work-agent-atlas">Repository ↗</a><span>Last audited 2026-07-24</span></div>
       </footer>
     </main>
   </div>
@@ -227,6 +283,7 @@
   </aside>
 
   <script src="data/papers.js"></script>
+  <script src="data/always-on.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

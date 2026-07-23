@@ -1,13 +1,15 @@
 # Work Agent Atlas
 
-A product-oriented map of ICML / ICLR 2025–2026 research relevant to Claude Cowork, Codex Work, ChatGPT Work, WorkBuddy, computer-use agents, long-running workflows, and multi-model collaboration.
+A product-oriented map of 2025–2026 research relevant to Claude Cowork, Codex Work, ChatGPT Work, WorkBuddy, computer-use agents, long-running workflows, proactive and always-on agents, and multi-model collaboration.
 
 ## What is included
 
 - 89 venue-verified work-agent papers from the source review
 - 7 focused multi-model / multi-agent collaboration papers
+- 37 cross-venue papers on long-running, persistent, proactive, event-driven, ambient, lifelong, and always-on agents
+- Evidence-status labels separating archival conferences, workshops, and preprints
 - Search, year/venue/family filters, dark theme, paper detail drawer
-- Capability map, collaboration taxonomy, and practical reading roadmap
+- Capability map, topic taxonomy, full research synthesis, collaboration taxonomy, and practical reading roadmap
 
 ## Local development
 
@@ -34,4 +36,6 @@ The repository contains a GitHub Actions workflow for Pages. Configure the repos
 
 ## Method
 
-Only ICML / ICLR 2025–2026 main-conference papers are included. Papers link to PMLR, ICLR Proceedings, ICML/ICLR Virtual, or confirmed OpenReview conference pages.
+The main atlas contains only ICML / ICLR 2025–2026 main-conference papers. The separate Always-on & Proactive Agents column expands to cross-venue 2025–2026 work and visibly distinguishes conference papers, workshop papers, and preprints. Papers link to primary PMLR, OpenReview, ACL Anthology, or arXiv records.
+
+The full inclusion criteria, taxonomy, findings, and limitations are in [`research/always-on-agents-review.md`](research/always-on-agents-review.md).
